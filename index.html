@@ -325,6 +325,67 @@
     animation: nudge 0.8s steps(2) infinite;
   }
 
+  /* Android app download */
+  .apk-card {
+    position: relative;
+    max-width: 560px;
+    margin: 48px auto 0;
+    padding: 26px 28px;
+    background: linear-gradient(160deg, #0d1b2a, #1b2d45);
+    border: 3px solid var(--fish-glow);
+    text-align: center;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  .apk-card .tag {
+    display: inline-block;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 1px;
+    color: var(--fish-glow);
+    border: 2px solid var(--fish-glow);
+    padding: 6px 10px;
+    margin-bottom: 16px;
+  }
+
+  .apk-title {
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0 0 12px;
+  }
+
+  .apk-desc {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0.8;
+    margin: 0 0 22px;
+  }
+
+  .apk-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    background: var(--fish-glow);
+    color: #0d1b2a;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--kolshi-glow);
+    transition: transform 0.1s;
+  }
+
+  .apk-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--kolshi-glow); }
+  .apk-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--kolshi-glow); }
+
+  .apk-meta {
+    margin: 16px 0 0;
+    font-size: 0.8rem;
+    opacity: 0.6;
+  }
+
   /* Coming soon card */
   .game-card.soon {
     background: transparent;
@@ -501,6 +562,17 @@
       </div>
 
     </div>
+
+    <section class="apk-card pixel-corners" aria-labelledby="apk-title">
+      <span class="tag">ANDROID // APP</span>
+      <h2 id="apk-title" class="apk-title">PLAY ON<br>YOUR PHONE</h2>
+      <p class="apk-desc">
+        Install the Tong Mama app for Android and play all the games from your home screen.
+        Same accounts, same games as the website.
+      </p>
+      <a class="apk-btn" href="downloads/tongmama.apk" download>DOWNLOAD APK &#9654;</a>
+      <p class="apk-meta">Android phones &middot; about 4 MB</p>
+    </section>
   </main>
 
   <footer>&copy; 2026 TONG MAMA<span class="cursor">_</span></footer>
