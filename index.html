@@ -44,6 +44,10 @@
     --twentynine-2: #5c1a2b;
     --twentynine-glow: #d4af37;
 
+    --ekaieksho-1: #04261a;
+    --ekaieksho-2: #0b5a3a;
+    --ekaieksho-glow: #2ee88f;
+
     --pixel: 6px;
   }
 
@@ -277,6 +281,11 @@
   .card-twentynine:hover { border-color: var(--twentynine-glow); }
   .card-twentynine .game-cta { color: var(--twentynine-glow); }
   .card-twentynine .tag { color: var(--twentynine-glow); border-color: var(--twentynine-glow); }
+
+  .banner-ekaieksho { background: linear-gradient(160deg, var(--ekaieksho-2), var(--ekaieksho-1)); }
+  .card-ekaieksho:hover { border-color: var(--ekaieksho-glow); }
+  .card-ekaieksho .game-cta { color: var(--ekaieksho-glow); }
+  .card-ekaieksho .tag { color: var(--ekaieksho-glow); border-color: var(--ekaieksho-glow); }
 
   .game-body {
     padding: 22px 22px 26px;
@@ -548,6 +557,21 @@
           <p class="game-desc">
             The classic South Asian trick-taking game for 3 or 4 players. Bid for
             trump, form partnerships, and win tricks to hit your target.
+          </p>
+          <span class="game-cta">PRESS START</span>
+        </div>
+      </a>
+
+      <a class="game-card pixel-corners card-ekaieksho" href="ekaieksho/">
+        <div class="game-banner banner-ekaieksho">
+          <div class="icon">🏙️</div>
+        </div>
+        <div class="game-body">
+          <span class="tag">BOARD // MULTI</span>
+          <div class="game-name">EKAI<br>EKSHO</div>
+          <p class="game-desc">
+            A property trading board game set in Bangladesh for 2 to 6 players. Roll, buy
+            places, build houses and hotels, trade with friends, and outlast everyone.
           </p>
           <span class="game-cta">PRESS START</span>
         </div>

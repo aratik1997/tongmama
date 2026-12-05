@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Poker Night — Offline</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  /* Phone widths: the online table is sized for a desktop, so smaller seats and room for the action bar. */
+  @media (max-width: 600px) {
+    .table-wrap { min-height: 500px; padding-bottom: 70px; }
+    .poker-table { height: 300px; }
+    .seat { width: 104px; }
+    .seat-box { padding: 6px 4px; }
+    .card { width: 34px; height: 48px; }
+    .action-bar { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SETUP (same card as the online home screen) -->
+<div id="screen-home" class="screen visible">
+  <div class="home-card">
+    <img src="assets/img/logo.svg" class="logo-img" alt="Poker Night logo">
+    <div class="home-title">Poker Night</div>
+    <div class="home-sub">Texas Hold'em against bots. No internet needed.</div>
+
+    <div class="home-panel">
+      <h3>New table</h3>
+      <div class="field-row">
+        <select id="bot-count">
+          <option value="1">1 bot</option>
+          <option value="2" selected>2 bots</option>
+          <option value="3">3 bots</option>
+          <option value="4">4 bots</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <select id="difficulty">
+          <option value="easy">Easy bots</option>
+          <option value="medium" selected>Medium bots</option>
+          <option value="hard">Hard bots</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="btn-start" style="width:100%">Sit Down</button>
+    </div>
+
+    <div class="error-text" id="home-error"></div>
+    <button class="link-btn" id="btn-open-rules">How to play &mdash; Game Rules</button>
+    <p class="home-sub" style="margin-top:12px;">Games are not saved yet, so closing the app ends the game.</p>
+  </div>
+</div>
+
+<!-- GAME (same layout as the online table) -->
+<div id="screen-game" class="screen">
+  <div class="top-bar">
+    <div class="brand"><img src="assets/img/logo.svg" alt=""> Poker Night <span class="room-code-badge" id="game-code" style="font-size:13px;padding:3px 8px;margin-left:8px">Offline</span></div>
+    <div class="top-bar-actions">
+      <button class="btn-secondary btn-small" id="btn-open-rules-game">Rules</button>
+      <button class="btn-danger btn-small" id="btn-leave-game">Menu</button>
+    </div>
+  </div>
+
+  <div class="turn-banner" id="turn-banner"></div>
+  <div id="event-line" style="text-align:center;font-size:13px;color:var(--muted);min-height:18px;margin-bottom:6px;"></div>
+
+  <div class="game-layout">
+    <div class="table-wrap">
+      <div class="poker-table" id="poker-table">
+        <div class="table-center">
+          <div class="community-cards" id="community-cards"></div>
+          <div class="pot-display" id="pot-display">Pot: 0</div>
+          <div class="phase-display" id="phase-display">Waiting for players</div>
+        </div>
+        <!-- seats injected by JS -->
+      </div>
+
+      <div class="action-bar" id="action-bar"></div>
+      <div class="next-hand-row" id="next-hand-row" style="display:none;text-align:center;margin-top:10px;">
+        <button class="btn-primary" id="btn-next-hand">Next Hand</button>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="panel-box" style="max-height:240px">
+        <div class="panel-title">Scoreboard</div>
+        <ul class="scoreboard-list" id="scoreboard-list"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RULES MODAL (same text as the online rules) -->
+<div class="modal-overlay" id="modal-rules">
+  <div class="modal-box">
+    <h2>Game Rules &mdash; Texas Hold'em</h2>
+    <p>Offline Poker Night plays No-Limit Texas Hold'em against bots. Everyone starts with 1,000 chips. Blinds are 10 and 20.</p>
+
+    <h3>Objective</h3>
+    <p>Make the best 5-card hand using your 2 private cards and the 5 shared community cards, or make everyone else fold. The player with the most chips is winning.</p>
+
+    <h3>How a hand plays out</h3>
+    <p><strong>Blinds:</strong> two seats post forced bets that start the pot.<br>
+    <strong>Hole cards:</strong> every player is dealt 2 private cards.<br>
+    <strong>Betting:</strong> players fold, check, call, bet or raise.<br>
+    <strong>The Flop, Turn and River:</strong> 3, then 1, then 1 community cards are dealt, each followed by betting.<br>
+    <strong>Showdown:</strong> the best 5-card hand wins the pot. If everyone else folds, the last player wins without a showdown.</p>
+
+    <h3>Betting actions</h3>
+    <p><strong>Fold:</strong> give up your hand.<br>
+    <strong>Check:</strong> pass with no bet, only when nobody has bet this round.<br>
+    <strong>Call:</strong> match the current bet.<br>
+    <strong>Bet / Raise:</strong> increase the amount others must match.<br>
+    <strong>All-In:</strong> bet every chip you have left.</p>
+    <div class="modal-close-row"><button class="btn-primary" id="btn-close-rules">Got it</button></div>
+  </div>
+</div>
+
+<script src="hand.js"></script>
+<script src="engine.js"></script>
+<script src="bots.js"></script>
+<script src="controller.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

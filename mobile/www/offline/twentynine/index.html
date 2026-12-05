@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>29 — Offline</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Setup (same panel as the online landing page) -->
+<div class="landing" id="setup">
+  <img src="assets/img/logo.svg" alt="29 Card Game" class="logo-hero">
+  <h1>29 <span class="gold-text">— The Card Game</span></h1>
+  <p class="tagline">The classic South Asian trick-taking card game, against bots. No internet needed.</p>
+  <div class="landing-grid" style="grid-template-columns:1fr;">
+    <div class="panel">
+      <h2>New Table</h2>
+      <div class="field">
+        <label>Players</label>
+        <div class="variant-pick">
+          <label><input type="radio" name="variant" value="4p" checked><span>4 Players<br><small class="muted">Partnerships, you and the bot opposite</small></span></label>
+          <label><input type="radio" name="variant" value="3p"><span>3 Players<br><small class="muted">Everyone for themselves</small></span></label>
+        </div>
+      </div>
+      <div class="field" id="round-limit-field" style="display:none;">
+        <label for="round-limit">Rounds (3 players ends after this many)</label>
+        <select id="round-limit">
+          <option value="4">4 rounds</option>
+          <option value="8" selected>8 rounds</option>
+          <option value="12">12 rounds</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="difficulty">Bot difficulty</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <button class="btn block" id="start-btn">Deal</button>
+      <p class="muted mt-1" style="font-size:.82rem">Games are not saved yet, so closing the app ends the game.</p>
+    </div>
+  </div>
+  <div class="footer-links">
+    <button type="button" class="btn secondary small" id="rules-home-btn">📖 Game Rules</button>
+  </div>
+</div>
+
+<!-- Game (same layout as the online table) -->
+<div class="game-shell" id="game" style="display:none;">
+  <div class="table-area">
+    <div class="turn-banner" id="turnBanner">—</div>
+    <div class="table-oval" id="tableOval">
+      <div class="trick-area" id="trickArea"></div>
+      <div class="center-info" id="centerInfo"></div>
+    </div>
+    <div class="hand-tray" id="handTray"></div>
+  </div>
+
+  <div class="side-panel">
+    <div class="row between">
+      <span class="brand" style="font-size:1rem"><img src="assets/img/logo.svg" alt="" style="width:28px;height:28px"> 29</span>
+      <div class="row" style="gap:.3em">
+        <button class="btn secondary icon-only small" id="rulesBtn" title="Rules">📖</button>
+        <button class="btn danger icon-only small" id="leaveBtn" title="Menu">🚪</button>
+      </div>
+    </div>
+
+    <div class="status-bar" id="statusBar">Loading table…</div>
+
+    <div class="side-tabs">
+      <button class="active" data-tab="action">Table</button>
+      <button data-tab="score">Score</button>
+    </div>
+
+    <div class="side-tab-panel active" data-tab="action" id="actionPanel"></div>
+
+    <div class="side-tab-panel" data-tab="score">
+      <div class="scoreboard-wrap">
+        <table class="scoreboard-table" id="scoreTable"><thead></thead><tbody></tbody></table>
+      </div>
+      <div class="bid-history-list mt-1" id="bidHistoryList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Rules -->
+<div id="rulesModalRoot"></div>
+
+<script src="engine.js"></script>
+<script src="bots.js"></script>
+<script src="controller.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Go Fish — Pond Party (Offline)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎣</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="landing-body">
+
+<div class="pond-backdrop"></div>
+
+<!-- Setup (same card as the online landing page) -->
+<main id="setup" class="landing-card">
+    <h1 class="landing-title">🎣 Go Fish <span class="subtitle">Pond Party</span></h1>
+    <p class="landing-tagline">Play against 1–5 bots. No internet needed.</p>
+
+    <div class="tab-panel active" style="display:flex;flex-direction:column;gap:10px;">
+        <label for="bot-count">Bots</label>
+        <select id="bot-count">
+            <option value="1">1 bot</option>
+            <option value="2" selected>2 bots</option>
+            <option value="3">3 bots</option>
+            <option value="4">4 bots</option>
+            <option value="5">5 bots</option>
+        </select>
+        <label for="difficulty">Bot difficulty</label>
+        <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+        </select>
+        <button type="button" id="start-btn" class="primary-btn">🐟 Start the Pond</button>
+        <button type="button" id="rules-home-btn" class="secondary-btn">📜 How to Play</button>
+    </div>
+    <p class="landing-tagline" style="margin-top:14px;">Games are not saved yet, so closing the app ends the game.</p>
+</main>
+
+<!-- Game (same layout as the online room) -->
+<div id="game" class="game-body" style="display:none;">
+    <header class="game-header">
+        <div class="header-left">
+            <div class="room-code-badge">Offline · <strong id="sets-label">13 sets</strong></div>
+        </div>
+        <div>
+            <button class="icon-btn" id="scoreboard-btn" title="Scoreboard">🏆</button>
+            <button class="icon-btn" id="rules-btn" title="Rules">📜</button>
+            <button class="leave-btn" id="leave-btn">Menu</button>
+        </div>
+    </header>
+
+    <div class="turn-banner-wrap">
+        <div class="turn-banner" id="turn-banner"></div>
+    </div>
+
+    <div class="game-table">
+        <div class="table-ring" id="table-ring">
+            <div class="pond">
+                <div class="pond-water"></div>
+                <div class="pond-ripple"></div>
+                <div class="deck-pile">
+                    <div class="card-back card-back-2"></div>
+                    <div class="card-back"></div>
+                    <div class="deck-count-badge">🐟 <span id="deck-count">0</span></div>
+                </div>
+            </div>
+            <div class="seats-layer" id="seats-layer"></div>
+        </div>
+    </div>
+
+    <div class="hand-area" id="hand-area">
+        <div class="hand-label">Your hand</div>
+        <div class="ask-hint" id="ask-hint">Tap a fish in your hand, then tap a fisher.</div>
+        <div class="my-books" id="my-books"></div>
+        <div class="hand-cards" id="hand-cards"></div>
+    </div>
+
+    <button class="go-fish-btn" id="go-fish-btn" style="display:none;"><span class="go-fish-icon">🎣</span> Go Fish!</button>
+</div>
+
+<!-- Scoreboard -->
+<div class="overlay" id="scoreboard-overlay" style="display:none;">
+    <div class="overlay-card">
+        <h2>🏆 Scoreboard</h2>
+        <ol class="scoreboard-list" id="scoreboard-list"></ol>
+        <div class="winner-actions"><button class="secondary-btn" id="scoreboard-close-btn">Close</button></div>
+    </div>
+</div>
+
+<!-- Rules -->
+<div class="overlay" id="rules-overlay" style="display:none;">
+    <div class="overlay-card">
+        <h2>📜 How to Play</h2>
+        <ul class="rules-list">
+            <li>Each fisher starts with 5 cards. Collect all four of a kind to make a book.</li>
+            <li>On your turn, pick a fish you hold and ask a fisher for it.</li>
+            <li>If they have it, they hand over every copy and you go again.</li>
+            <li>If not, they say "Go Fish!" and you draw from the pond. Then the turn passes.</li>
+            <li>When every book is claimed, the fisher with the most books wins. A tie goes to a guessing round.</li>
+        </ul>
+        <div class="winner-actions"><button class="primary-btn" id="rules-close-btn">Got it</button></div>
+    </div>
+</div>
+
+<!-- Tiebreak guess -->
+<div class="overlay" id="tiebreak-overlay" style="display:none;">
+    <div class="overlay-card">
+        <h2>🎯 Tiebreak</h2>
+        <p id="tiebreak-desc">The leaders tie. Guess the next fish from the pond. The first right guess wins.</p>
+        <p id="tiebreak-turn-msg"></p>
+        <div class="fish-grid" id="tiebreak-fish-grid"></div>
+    </div>
+</div>
+
+<!-- Winner -->
+<div class="overlay" id="winner-overlay" style="display:none;">
+    <div class="overlay-card winner-card">
+        <h2 id="winner-title"></h2>
+        <div class="winner-name" id="winner-name"></div>
+        <div class="winner-books" id="winner-books"></div>
+        <div class="winner-actions">
+            <button class="primary-btn" id="play-again-btn">Play Again</button>
+            <button class="secondary-btn" id="back-home-btn">Back to Menu</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="engine.js"></script>
+<script src="bots.js"></script>
+<script src="controller.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

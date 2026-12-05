@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Cricket Game — Offline</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  /* The site stylesheet has no rule for the hidden attribute on these elements, so add one. */
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#" data-home><img src="assets/img/logo.svg" alt="Cricket Game" class="brand-logo"> Cricket Game <span class="muted" style="font-size:.8rem;">· Offline</span></a>
+</header>
+<main class="site-main">
+
+  <!-- Home: the same mode cards as the online home page -->
+  <section id="home">
+    <h1>Welcome</h1>
+    <section class="mode-grid">
+      <a class="mode-card" href="#" id="go-single">
+        <h2>Single Player</h2>
+        <p>Bat and bowl against the computer.</p>
+      </a>
+      <a class="mode-card" href="#" id="go-wc">
+        <h2>World Cup</h2>
+        <p>Single player tournament: pick your team and take on the world.</p>
+      </a>
+    </section>
+    <p class="muted" style="margin-top:16px;">Games are not saved yet, so closing the app ends the game.</p>
+  </section>
+
+  <!-- Single match setup -->
+  <section id="single-setup" class="setup-card" hidden>
+    <h1>Single Player</h1>
+    <form class="stack-form" onsubmit="return false;">
+      <label>Your Team
+        <select id="single-team"></select>
+      </label>
+      <label>Opponent (Computer)
+        <select id="single-opp"></select>
+      </label>
+      <label>Overs per innings
+        <input type="number" id="single-overs" value="5" min="1" max="20">
+      </label>
+      <label>Wickets to lose
+        <input type="number" id="single-wickets" value="3" min="1" max="10">
+      </label>
+      <button type="button" class="btn btn-primary" id="single-start">Start Match</button>
+      <button type="button" class="btn" data-home>Back</button>
+    </form>
+  </section>
+
+  <!-- World Cup setup -->
+  <section id="wc-setup" class="setup-card" hidden>
+    <h1>World Cup</h1>
+    <form class="stack-form" onsubmit="return false;">
+      <label>Your Team
+        <select id="wc-team"></select>
+      </label>
+      <label>Number of Teams (6-16)
+        <select id="wc-size">
+          <option value="6">6</option><option value="7">7</option><option value="8" selected>8</option>
+          <option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+          <option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option>
+        </select>
+      </label>
+      <label>Overs per innings
+        <input type="number" id="wc-overs" value="5" min="1" max="20">
+      </label>
+      <label>Wickets to lose
+        <input type="number" id="wc-wickets" value="3" min="1" max="10">
+      </label>
+      <button type="button" class="btn btn-primary" id="wc-start">Start World Cup</button>
+      <button type="button" class="btn" data-home>Back</button>
+    </form>
+  </section>
+
+  <!-- Toss (same card as the online toss) -->
+  <section id="toss" class="setup-card toss-card" hidden>
+    <h1>Toss</h1>
+    <p class="toss-result" id="toss-text"></p>
+    <div class="toss-choice" id="toss-call-buttons" hidden>
+      <button class="btn btn-primary toss-call-btn" data-call="heads">Heads</button>
+      <button class="btn btn-primary toss-call-btn" data-call="tails">Tails</button>
+    </div>
+    <div class="toss-choice" id="toss-decision-buttons" hidden>
+      <button class="btn btn-primary toss-btn" data-decision="bat">Bat First</button>
+      <button class="btn btn-primary toss-btn" data-decision="bowl">Bowl First</button>
+    </div>
+    <div><button class="btn btn-primary" id="toss-next" hidden>Continue</button></div>
+  </section>
+
+  <!-- Play (same layout as the online play screen) -->
+  <section id="play" class="play-screen" hidden>
+    <div class="scoreboard" id="scoreboard"></div>
+    <div class="status muted" id="status" style="text-align:center;"></div>
+
+    <div class="hit-zone" id="hit-zone">
+      <p class="on-strike" id="hit-hint">Now batting</p>
+      <div class="stopwatch" id="stopwatch">00</div>
+      <button id="hit-btn" class="btn btn-primary btn-hit">HIT</button>
+      <p class="ball-result" id="hit-result"></p>
+      <p class="rule-hint">1-6 = runs &middot; 7-9 = dot ball &middot; 0 = WICKET</p>
+    </div>
+
+    <div class="autoplay-row" id="autoplay-row">
+      <span class="label">Autoplay:</span>
+      <button type="button" class="btn btn-small autoplay-btn" data-auto="over">1 Over</button>
+      <button type="button" class="btn btn-small autoplay-btn" data-auto="half">Half Match</button>
+      <button type="button" class="btn btn-small autoplay-btn" data-auto="full">Full Match</button>
+      <span class="autoplay-custom">
+        <input type="number" id="autoplay-overs" value="1" min="1" max="20" class="autoplay-input" aria-label="Custom overs">
+        <button type="button" class="btn btn-small autoplay-btn" data-auto="custom">Custom Overs</button>
+      </span>
+    </div>
+
+    <div class="picker-row" id="pickers">
+      <label class="picker-label">Next batsman
+        <select id="pick-batsman" class="picker-select"></select>
+      </label>
+      <label class="picker-label">Next over's bowler
+        <select id="pick-bowler" class="picker-select"></select>
+      </label>
+    </div>
+
+    <div class="stats-btn-row">
+      <button id="stats-btn" type="button" class="btn btn-small">Player Stats</button>
+    </div>
+  </section>
+
+  <!-- World Cup overview -->
+  <section id="wc" hidden>
+    <h1 id="wc-title"></h1>
+    <div id="wc-body"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn btn-primary" id="wc-action" hidden></button>
+      <button class="btn" data-home>Leave the tournament</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Player stats -->
+<div class="modal-overlay" id="stats-modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 style="margin:0;">Player Stats</h2>
+      <button id="stats-close" class="modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div id="stats-body"></div>
+  </div>
+</div>
+
+<!-- Result -->
+<div class="modal-overlay" id="over-modal" hidden>
+  <div class="modal-card">
+    <h2 id="over-title" style="color:var(--gold);"></h2>
+    <div id="over-body"></div>
+    <div id="over-actions" style="display:flex;gap:10px;justify-content:center;margin-top:14px;"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="teams.js"></script>
+<script src="match.js"></script>
+<script src="worldcup.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
